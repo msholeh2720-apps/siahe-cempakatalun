@@ -1,0 +1,6 @@
+{
+  "name": "Ahe Cempaka Talun",
+  "description": "Sistem presensi siswa, pemantauan perkembangan belajar, rekap bulanan, dan perhitungan honor guru Bimbel Anak Hebat (Ahe) Cempaka Talun Unit 10.254.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

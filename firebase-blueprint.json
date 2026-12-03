@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "InstitutionSettings": {
+      "title": "InstitutionSettings",
+      "description": "Pengaturan lembaga, tarif honor, logo, tanda tangan, dan cap lembaga Ahe Cempaka Talun.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "unitNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 220 },
+        "logoUrl": { "type": "string", "maxLength": 400000 },
+        "honorPerChild": { "type": "number" },
+        "transportPerDay": { "type": "number" },
+        "signatureUrl": { "type": "string", "maxLength": 400000 },
+        "stampUrl": { "type": "string", "maxLength": 400000 },
+        "staffUids": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "unitNumber",
+        "ownerName",
+        "honorPerChild",
+        "transportPerDay",
+        "staffUids",
+        "updatedAt"
+      ]
+    },
+    "SecurityConfig": {
+      "title": "SecurityConfig",
+      "description": "Hash PIN Admin yang terisolasi khusus untuk Admin.",
+      "type": "object",
+      "properties": {
+        "adminPinSalt": { "type": "string", "minLength": 8, "maxLength": 64 },
+        "adminPinHash": { "type": "string", "minLength": 32, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminPinSalt", "adminPinHash", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Data murid bimbel Ahe Cempaka Talun.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "staffUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "active", "staffUids", "createdAt", "updatedAt"]
+    },
+    "Program": {
+      "title": "Program",
+      "description": "Program les yang tersedia di lembaga.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "color": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "staffUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "color", "staffUids", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Data guru pendamping beserta hash PIN loginnya.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pinSalt": { "type": "string", "minLength": 8, "maxLength": 64 },
+        "pinHash": { "type": "string", "minLength": 32, "maxLength": 128 },
+        "staffUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "pinSalt", "pinHash", "staffUids", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Catatan kehadiran dan capaian belajar siswa per sesi tatap muka.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "programId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "programName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "level": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "poinBacaan": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdByRole": { "type": "string", "enum": ["admin", "guru"] },
+        "staffUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "date",
+        "studentId",
+        "studentName",
+        "programId",
+        "programName",
+        "level",
+        "poinBacaan",
+        "teacherId",
+        "teacherName",
+        "createdByUid",
+        "createdByRole",
+        "staffUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna Google Auth yang terhubung ke aplikasi.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "guru"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Daftar UID Admin tambahan yang disetujui oleh Admin utama.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/institution": {
+      "schema": { "$ref": "#/entities/InstitutionSettings" },
+      "description": "Dokumen pengaturan utama lembaga Ahe Cempaka Talun"
+    },
+    "/settings/security": {
+      "schema": { "$ref": "#/entities/SecurityConfig" },
+      "description": "Dokumen hash PIN Admin (khusus Admin)"
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Koleksi data siswa aktif"
+    },
+    "/programs/{programId}": {
+      "schema": { "$ref": "#/entities/Program" },
+      "description": "Koleksi program les"
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Koleksi guru pendamping"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Koleksi catatan absensi dan perkembangan belajar"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pengguna terautentikasi"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Daftar admin tambahan"
+    }
+  }
+}
